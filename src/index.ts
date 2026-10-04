@@ -1,11 +1,16 @@
-const docs = [ "the cat sat", "the dog sat", " cat and dog"]
+const docs = ["the cat sat", "the dog sat", "cat and dog"];
 
-const index = new Map<string, Number[]>();
+const index = new Map<string, number[]>();
 
-const docs.forEach((text, id) => {
-    if(!index.has(word)){
-        index.set(word, []);
+docs.forEach((text, id) => {
+  const words = text.split(" ");
+
+  for (const word of words) {
+    if (!index.has(word)) {
+      index.set(word, []);
     }
-      index.get(word)!.push(id);
-}
+    index.get(word)!.push(id);
+  }
 });
+
+console.log(index);
