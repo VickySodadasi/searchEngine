@@ -1,3 +1,5 @@
+import express = require("express");
+const app = express();
 const docs = ["the cat sat", "the dog sat", "cat and dog"];
 
 const index = new Map<string, number[]>();
@@ -14,3 +16,5 @@ docs.forEach((text, id) => {
 });
 
 console.log(index);
+
+app.listen(3000);
